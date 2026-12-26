@@ -83,57 +83,6 @@ OpenAPI interactive docs: **`/docs`** (raw JSON at `/v3/api-docs`).
 }
 ```
 
-## Free Cloud Deployment (Recommended Stack)
-
-Use the included [`render.yaml`](render.yaml) to deploy the backend as a Render Docker service. Neon is used for persistent PostgreSQL because Render's free Postgres databases expire after 30 days. Neon Free currently includes 1 GB of storage and 100 compute hours per month; idle compute suspends after five minutes. Render's free backend sleeps after 15 minutes without traffic and takes about a minute to wake.
-
-1. **Create a Neon PostgreSQL project** at [Neon](https://neon.com) and copy the connection details into the Render Blueprint prompts:
-   - `SPRING_DATASOURCE_URL=jdbc:postgresql://<endpoint>/<database>?sslmode=require`
-   - `SPRING_DATASOURCE_USERNAME=<user>`
-   - `SPRING_DATASOURCE_PASSWORD=<password>`
-   - Flyway validates the schema and applies migrations at startup. The default PostgreSQL path uses built-in `cube` and `earthdistance`; PostGIS is optional.
-2. **Deploy the backend on Render Free** by creating a Blueprint from this repository. The Blueprint generates `JWT_SECRET` and enables `EVAL_ENABLED` so the public demo sandbox works.
-3. **Deploy the frontend on Render Free** from its separate GitHub repository and Blueprint. Set `VITE_API_BASE_URL` to the backend's HTTPS URL.
-4. **Optional Redis** for Redis GEO and multi-instance SSE Pub/Sub: set `REDIS_ENABLED=true` and `REDIS_URL=rediss://default:<password>@<endpoint>.upstash.io:6379`.
-5. **Optional LLM for AI Support**: leave `AI_API_KEY` empty to use grounded deterministic tool calling, or set `AI_API_KEY`, `AI_BASE_URL`, and `AI_MODEL` for an OpenAI-compatible provider.
-
-This is a public demo deployment: the browser uses a simulated payment webhook key and `EVAL_ENABLED=true` exposes test actor provisioning. Do not use it for real payments or sensitive customer data. Free hosting can sleep or suspend when idle or when monthly quotas are exhausted.
-
-## Local Development
-
-### Option 1: Zero-dependency local run (H2 PostgreSQL-mode)
-Requires Java 21 and Maven 3.9+.
-```bash
-mvn spring-boot:run
-```
-API runs at `http://localhost:8080`, Swagger UI at `http://localhost:8080/docs`.
-
-> **Note (Windows):** If `JAVA_HOME` is misconfigured, point it at JDK 21 in your shell before running Maven:
-> ```powershell
-> $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
-> mvn spring-boot:run
-> ```
-
-### Option 2: Local PostgreSQL 17/18/19 (pgAdmin)
-1. In **pgAdmin**, run [`database/01_create_database.sql`](database/01_create_database.sql) against the default `postgres` database to create `tomato_dispatch`.
-2. Right-click `tomato_dispatch` → **Query Tool**, open [`database/02_tomato_schema_pgadmin.sql`](database/02_tomato_schema_pgadmin.sql), and execute (`F5`).
-   - Uses built-in PostgreSQL **`cube` + `earthdistance`** `GIST` geospatial indexes (no external PostGIS installer needed!).
-   - Optional: for Neon/Supabase cloud PostGIS, also run [`database/03_optional_postgis_cloud.sql`](database/03_optional_postgis_cloud.sql).
-3. Start the backend pointing at `tomato_dispatch`:
-   ```powershell
-   $env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
-   $env:SPRING_PROFILES_ACTIVE = "postgres"
-   $env:SPRING_DATASOURCE_URL = "jdbc:postgresql://localhost:5432/tomato_dispatch"
-   $env:SPRING_DATASOURCE_USERNAME = "postgres"
-   $env:SPRING_DATASOURCE_PASSWORD = "<your_postgres_password>"
-   mvn spring-boot:run
-   ```
-
-### Option 3: Full PostGIS + Redis stack via Docker Compose
-```bash
-docker compose up --build
-```
-
 ## Running Tests & Simulator
 
 ### Integration & Dispatch Race Tests
