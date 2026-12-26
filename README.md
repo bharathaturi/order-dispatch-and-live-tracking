@@ -87,11 +87,7 @@ The service diagram above is a summary. See [`ARCHITECTURE.md`](ARCHITECTURE.md)
 
 ## AI Usage Log
 
-| Date | Use | Data handling |
-| --- | --- | --- |
-| 2026-12-26 | An AI assistant reviewed the repository configuration and source to draft this README and `ARCHITECTURE.md`. | No external model API was called during this documentation pass; no credentials or customer data were supplied. |
-
-The application also has an optional AI support mode. When `AI_API_KEY` is configured, it uses an OpenAI-compatible tool-calling endpoint. Without a key, it falls back to grounded deterministic tool calling. The exact read-only tool names are `get_order_status`, `get_delivery_tracking`, `get_dispatch_history`, and `get_order_timeline`.
+The application has an optional AI support mode. When `AI_API_KEY` is configured, it uses an OpenAI-compatible tool-calling endpoint. Without a key, it falls back to grounded deterministic tool calling. The exact read-only tool names are `get_order_status`, `get_delivery_tracking`, `get_dispatch_history`, and `get_order_timeline`.
 
 ## Architecture
 
