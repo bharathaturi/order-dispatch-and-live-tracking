@@ -78,13 +78,6 @@ The repository contains integration and dispatch-race tests under `src/test/java
 
 The service diagram above is a summary. See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the entity relationships, request and dispatch flows, and implementation trade-offs.
 
-## Repository and Submission Checks
-
-- Repository: [public GitHub repository](https://github.com/bharathaturi/order-dispatch-and-live-tracking). Its initial commit is dated 2026-12-26; according to the assignment timeline, this is after the brief unlocked.
-- Secret scan: no provider credential patterns were found in the tracked files or 126 reachable Git blobs. `.env` is ignored. `whsec_aiopen_r2_test` and the Docker JWT value are local/test placeholders only; replace them with generated secrets in any real deployment.
-- Live link works in an incognito window: [Vercel deployment](https://order-dispach-and-live-tracker-g0wepilr2-bharathaturis-projects.vercel.app/). Checked in a fresh signed-out Chrome context on 2026-12-26; it redirects to Vercel login, so the link needs public access before this point can be marked complete.
-- Backend API: [Swagger docs](https://tomato-dispatch-backend.onrender.com/docs), [health](https://tomato-dispatch-backend.onrender.com/actuator/health), and [OpenAPI JSON](https://tomato-dispatch-backend.onrender.com/v3/api-docs). Each returned HTTP 200 without authentication on 2026-12-26.
-
 ## AI Usage Log
 
 The application has an optional AI support mode. When `AI_API_KEY` is configured, it uses an OpenAI-compatible tool-calling endpoint. Without a key, it falls back to grounded deterministic tool calling. The exact read-only tool names are `get_order_status`, `get_delivery_tracking`, `get_dispatch_history`, and `get_order_timeline`.
