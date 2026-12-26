@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: tomato-dispatch-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: SPRING_DATASOURCE_URL
+        sync: false # e.g. jdbc:postgresql://<neon-host>/neondb?sslmode=require
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: EVAL_ENABLED
+        value: "true"
+      - key: PAYMENT_WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test # Demo-only simulator key; not a real payment credential
+      - key: REDIS_ENABLED
+        value: "false" # Set "true" and provide REDIS_URL for Upstash Redis free tier
+      - key: REDIS_URL
+        sync: false
+      - key: AI_API_KEY
+        sync: false # Optional: OpenAI / Groq / Gemini OpenAI-compat key
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_MODEL
+        value: gpt-4o-mini

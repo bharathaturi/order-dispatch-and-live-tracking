@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tomato_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-at-least-32-bytes-long-123456
+  eval:
+    enabled: true
+  payments:
+    webhook-secret: whsec_aiopen_r2_test
+    webhook-tolerance-seconds: 300
+  dispatch:
+    enabled: true
+    poll-interval-ms: 100
+    expiry-sweep-interval-ms: 250
+    rider-offline-sweep-interval-ms: 1000
+    offer-timeout-seconds: 30
+    rider-offline-seconds: 60
+    worker-threads: 4
+    retry-delay-seconds: 1
+  ai:
+    api-key: ""
+
+logging:
+  level:
+    com.tomato: INFO
+    org.springframework.security: WARN
